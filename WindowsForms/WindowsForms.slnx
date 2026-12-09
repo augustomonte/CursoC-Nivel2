@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="EjercicioFormulario/EjercicioFormulario.csproj" />
+  <Project Path="PracticaDeUnidad/PracticaDeUnidad.csproj" />
+  <Project Path="WindowsForms/Practica1.csproj" />
+</Solution>

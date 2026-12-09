@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Colecciones/Colecciones.csproj" Id="9ccd3367-cfc3-4519-9155-9270c7cc81c7" />
+  <Project Path="Herencia/Herencia.csproj" Id="f53389f9-c94e-47f1-8f52-3e9838ba8a11" />
+  <Project Path="Polimorfismo/Polimorfismo.csproj" Id="7cbe5536-6d37-4a86-a789-7e78b13a100b" />
+  <Project Path="Practica1/Practica1.csproj" Id="8097a7fc-87a4-49b6-842f-767950ae298f" />
+  <Project Path="Proyecto1/Proyecto1.csproj" Id="44be9522-2f97-47fa-8f25-e7c98738f8fe" />
+  <Project Path="Ventas/Ventas.csproj" Id="65cc343d-ac1c-46a6-9196-2cef31cf89d0" />
+</Solution>
