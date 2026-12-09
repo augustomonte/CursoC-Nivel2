@@ -31,6 +31,8 @@ namespace EjercicioFormulario
             if (txtEdad.Text == "") { txtEdad.BackColor = Color.IndianRed; } else { txtEdad.BackColor = SystemColors.Window; }
             if (txtDireccion.Text == "") { txtDireccion.BackColor = Color.IndianRed; } else { txtDireccion.BackColor = SystemColors.Window; }
 
+
+            // Pinta el TextBox ocn los datos de Persona()
             if (txtNombre.Text != "" && txtApellido.Text != "" && txtEdad.Text != "" && txtDireccion.Text != "") 
             {
                 Persona p = new Persona(txtNombre.Text, txtApellido.Text, txtEdad.Text, txtDireccion.Text);
