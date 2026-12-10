@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="EjercicioFormulario/EjercicioFormulario.csproj" />
-  <Project Path="PracticaDeUnidad/PracticaDeUnidad.csproj" />
-  <Project Path="WindowsForms/Practica1.csproj" />
+  <Project Path="Calculadora/Calculadora.csproj" Id="a6f76727-fc27-4b80-9a47-aec526b86f0e" />
+  <Project Path="EjercicioFormulario/EjercicioFormulario.csproj" Id="a170ee37-1ae3-4414-89ee-400fbd0ead69" />
+  <Project Path="PracticaDeUnidad/PracticaDeUnidad.csproj" Id="a03c4255-304b-4ea0-8c53-7290af7e7b06" />
+  <Project Path="WindowsForms/Practica1.csproj" Id="9d87c37b-aa20-44a1-9bce-cbdf1a73176b" />
 </Solution>
