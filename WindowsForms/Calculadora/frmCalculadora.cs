@@ -37,6 +37,23 @@ namespace Calculadora
             {
                 MessageBox.Show("Ingreso no adecuado");
             }
+            finally
+            {
+
+            }
+        }
+
+        private int calcular() 
+        {
+            try
+            {
+                return 1
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
         }
     }
 }
