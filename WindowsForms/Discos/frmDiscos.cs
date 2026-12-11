@@ -12,6 +12,7 @@ namespace Discos
 {
     public partial class frmDiscos : Form
     {
+        private List<Disco> listaDiscos;
         public frmDiscos()
         {
             InitializeComponent();
@@ -21,7 +22,39 @@ namespace Discos
         {
             DiscosNegocio negocio = new DiscosNegocio();
 
-            dgvDiscos.DataSource = negocio.listar();
+            listaDiscos = negocio.listar();
+
+            dgvDiscos.DataSource = listaDiscos;
+            dgvDiscos.Columns["UrlTapa"].Visible = false;
+            pcbTapaDisco.Load(listaDiscos[0].UrlTapa);
+        }
+
+        private void dgvDiscos_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvDiscos_SelectionChanged(object sender, EventArgs e)
+        {
+            Disco seleccion = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+            CargarImagen(seleccion.UrlTapa);
+        }
+
+        private void CargarImagen(string imagen) 
+        {
+            try
+            {
+                pcbTapaDisco.Load(imagen);
+            }
+            catch (Exception)
+            {
+                pcbTapaDisco.Load("https://img.magnific.com/vector-premium/icono-marcador-posicion-imagen_990473-9495.jpg?semt=ais_hybrid&w=740&q=80");
+            }
+        }
+
+        private void pcbTapaDisco_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -18,7 +18,7 @@ namespace Discos
             try
             {
                 conexion.ConnectionString = "server=.\\SQLEXPRESS; database=DISCOS_DB; integrated security=true";
-                comando.CommandType = System.Data.CommandType.Text;
+                comando.CommandType = System.Data.  CommandType.Text;
                 comando.CommandText = "select Titulo, CantidadCanciones, UrlImagenTapa from DISCOS";
                 comando.Connection = conexion;
 

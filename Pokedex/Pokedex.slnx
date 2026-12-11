@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../WindowsForms/Pokedex/Pokedex.csproj" Id="bb48098d-e196-4831-b67c-3477565096af" />
+  <Project Path="dominio/dominio.csproj" Id="bf0fa98d-69e6-440c-980f-e007b733cead" />
+  <Project Path="negocio/negocio.csproj" Id="15ec1a49-2390-4e1e-a197-6b2d5965afe2" />
+</Solution>

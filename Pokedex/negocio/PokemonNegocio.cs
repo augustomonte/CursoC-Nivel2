@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
+using Dominio;
 
 namespace Pokedex
 {
-    internal class PokemonNegocio
+    public class PokemonNegocio
     {
         // Clase de acceso a datos
 
@@ -22,7 +23,7 @@ namespace Pokedex
             {
                 conexion.ConnectionString = "server=.\\SQLEXPRESS; database=POKEDEX_DB; integrated security=true";
                 comando.CommandType = System.Data.CommandType.Text;
-                comando.CommandText = "select Numero, Nombre, Descripcion from POKEMONS";
+                comando.CommandText = "select Numero, Nombre, P.Descripcion,UrlImagen, E.Descripcion Tipo, D.Descripcion Debilidad from POKEMONS P, ELEMENTOS E, ELEMENTOS D where E.id = P.IdTipo and P.IdDebilidad = D.Id";
                 comando.Connection = conexion;
 
                 conexion.Open();
@@ -34,6 +35,11 @@ namespace Pokedex
                     aux.Numero = lector.GetInt32(0);
                     aux.Nombre = lector["Nombre"].ToString();
                     aux.Descripcion = lector["Descripcion"].ToString();
+                    aux.UrlImagen = lector["UrlImagen"].ToString();
+                    aux.Tipo = new Elemento();
+                    aux.Tipo.Descripcion = lector["Tipo"].ToString();
+                    aux.Debilidad = new Elemento();
+                    aux.Debilidad.Descripcion = lector["Debilidad"].ToString();
 
                     lista.Add(aux);
                 }
@@ -41,10 +47,10 @@ namespace Pokedex
                 conexion.Close();
                 return lista;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                throw ex;
+                throw;
             }
         }
     }

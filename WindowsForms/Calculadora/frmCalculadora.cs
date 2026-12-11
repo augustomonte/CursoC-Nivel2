@@ -47,7 +47,7 @@ namespace Calculadora
         {
             try
             {
-                return 1
+                return 1;
             }
             catch (Exception)
             {
