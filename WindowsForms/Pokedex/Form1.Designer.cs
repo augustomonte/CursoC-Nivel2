@@ -30,8 +30,11 @@
         {
             this.dgvPokemons = new System.Windows.Forms.DataGridView();
             this.imgPokemon = new System.Windows.Forms.PictureBox();
+            this.dgvElementos = new System.Windows.Forms.DataGridView();
+            this.btnAgregar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPokemons)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.imgPokemon)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvElementos)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvPokemons
@@ -39,9 +42,10 @@
             this.dgvPokemons.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvPokemons.Location = new System.Drawing.Point(28, 60);
             this.dgvPokemons.Name = "dgvPokemons";
+            this.dgvPokemons.RowHeadersVisible = false;
             this.dgvPokemons.RowHeadersWidth = 62;
             this.dgvPokemons.RowTemplate.Height = 28;
-            this.dgvPokemons.Size = new System.Drawing.Size(852, 267);
+            this.dgvPokemons.Size = new System.Drawing.Size(594, 267);
             this.dgvPokemons.TabIndex = 0;
             this.dgvPokemons.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPokemons_CellContentClick);
             this.dgvPokemons.SelectionChanged += new System.EventHandler(this.dgvPokemons_SelectionChanged);
@@ -55,18 +59,43 @@
             this.imgPokemon.TabIndex = 1;
             this.imgPokemon.TabStop = false;
             // 
+            // dgvElementos
+            // 
+            this.dgvElementos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvElementos.Location = new System.Drawing.Point(637, 60);
+            this.dgvElementos.Name = "dgvElementos";
+            this.dgvElementos.RowHeadersVisible = false;
+            this.dgvElementos.RowHeadersWidth = 62;
+            this.dgvElementos.RowTemplate.Height = 28;
+            this.dgvElementos.Size = new System.Drawing.Size(249, 267);
+            this.dgvElementos.TabIndex = 2;
+            // 
+            // btnAgregar
+            // 
+            this.btnAgregar.Location = new System.Drawing.Point(28, 333);
+            this.btnAgregar.Name = "btnAgregar";
+            this.btnAgregar.Size = new System.Drawing.Size(100, 39);
+            this.btnAgregar.TabIndex = 3;
+            this.btnAgregar.Text = "Agregar";
+            this.btnAgregar.UseVisualStyleBackColor = true;
+            this.btnAgregar.Click += new System.EventHandler(this.btnAgregar_Click);
+            // 
             // frmPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1188, 416);
+            this.Controls.Add(this.btnAgregar);
+            this.Controls.Add(this.dgvElementos);
             this.Controls.Add(this.imgPokemon);
             this.Controls.Add(this.dgvPokemons);
             this.Name = "frmPrincipal";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Pokedex";
             this.Load += new System.EventHandler(this.frmPrincipal_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPokemons)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.imgPokemon)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvElementos)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -75,6 +104,8 @@
 
         private System.Windows.Forms.DataGridView dgvPokemons;
         private System.Windows.Forms.PictureBox imgPokemon;
+        private System.Windows.Forms.DataGridView dgvElementos;
+        private System.Windows.Forms.Button btnAgregar;
     }
 }
 

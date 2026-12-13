@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Dominio;
+using negocio;
 
 
 namespace Pokedex
@@ -15,6 +16,7 @@ namespace Pokedex
     public partial class frmPrincipal : Form
     {
         private List<Pokemon> listaPokemon;
+        private List<Elemento> listaElementos;
         public frmPrincipal()
         {
             InitializeComponent();
@@ -34,6 +36,15 @@ namespace Pokedex
             dgvPokemons.DataSource = listaPokemon;
             dgvPokemons.Columns["UrlImagen"].Visible = false;
             imgPokemon.Load(listaPokemon[0].UrlImagen);
+
+            ElementoNegocio negocioelemento = new ElementoNegocio();
+
+            listaElementos = negocioelemento.listar();
+
+            dgvElementos.DataSource = listaElementos;
+
+
+
         }
 
         private void dgvPokemons_SelectionChanged(object sender, EventArgs e)
@@ -53,6 +64,13 @@ namespace Pokedex
                 imgPokemon.Load("https://img.magnific.com/vector-premium/icono-marcador-posicion-imagen_990473-9495.jpg?semt=ais_hybrid&w=740&q=80");
                 
             }
+        }
+
+        private void btnAgregar_Click(object sender, EventArgs e)
+        {
+            frmAgregarPokemon agregar = new frmAgregarPokemon();
+
+            agregar.ShowDialog();
         }
     }
 }

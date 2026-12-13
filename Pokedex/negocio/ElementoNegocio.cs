@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace negocio
 {
-    internal class ElementoNegocio
+    public class ElementoNegocio
     {
         public List<Elemento> listar()
         {

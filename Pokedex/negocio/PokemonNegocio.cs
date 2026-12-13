@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
 using Dominio;
+using negocio;
 
 namespace Pokedex
 {
@@ -52,6 +53,32 @@ namespace Pokedex
 
                 throw;
             }
+        }
+
+        public void agregar(Pokemon nuevo) 
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("insert into POKEMONS (Numero, Nombre, Descripcion, Activo) values (" + nuevo.Numero + ", '" + nuevo.Nombre + "', '" + nuevo.Descripcion + "', 1)");
+                datos.ejecutaraccion();
+
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally 
+            {
+                datos.cerrarConexion();
+            }
+
+        }
+
+        public void modificar(Pokemon modificar) 
+        {
         }
     }
 }
