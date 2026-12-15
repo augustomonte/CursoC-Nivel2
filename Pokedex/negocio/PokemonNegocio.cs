@@ -25,7 +25,7 @@ namespace Pokedex
             {
                 conexion.ConnectionString = "server=.\\SQLEXPRESS; database=POKEDEX_DB; integrated security=true";
                 comando.CommandType = System.Data.CommandType.Text;
-                comando.CommandText = "select Numero, Nombre, P.Descripcion,UrlImagen, E.Descripcion Tipo, D.Descripcion Debilidad, D.Id IdDebilidad, E.Id IdTipo, P.Id from POKEMONS P, ELEMENTOS E, ELEMENTOS D where E.id = P.IdTipo and P.IdDebilidad = D.Id";
+                comando.CommandText = "select Numero, Nombre, P.Descripcion,UrlImagen, E.Descripcion Tipo, D.Descripcion Debilidad, D.Id IdDebilidad, E.Id IdTipo, P.Id from POKEMONS P, ELEMENTOS E, ELEMENTOS D where E.id = P.IdTipo and P.IdDebilidad = D.Id and P.Activo = 1";
                 comando.Connection = conexion;
 
                 conexion.Open();
@@ -100,6 +100,40 @@ namespace Pokedex
                 datos.setearParametro("@idDebilidad", modificar.Debilidad.Id);
                 datos.setearParametro("@id", modificar.Id);
 
+                datos.ejecutaraccion();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+        }
+
+        public void eliminar(int id) 
+        {
+            try
+            {
+                AccesoDatos datos = new AccesoDatos();
+                datos.setearConsulta("delete from POKEMONS where id=@id ");
+                datos.setearParametro("@id", id);
+
+                datos.ejecutaraccion();
+
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+        }
+
+        public void eliminarLogico(int id) 
+        {
+            try
+            {
+                AccesoDatos datos = new AccesoDatos();
+                datos.setearConsulta("update POKEMONS set Activo = 0 where Id = @id");
+                datos.setearParametro("@id", id);
                 datos.ejecutaraccion();
             }
             catch (Exception ex)
