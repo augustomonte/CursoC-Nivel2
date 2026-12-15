@@ -61,6 +61,7 @@ namespace Pokedex
             {
                 dgvPokemons.DataSource = listaPokemon;
                 dgvPokemons.Columns["UrlImagen"].Visible = false;
+                dgvPokemons.Columns["Id"].Visible = false;
                 imgPokemon.Load(listaPokemon[0].UrlImagen);
 
                 ElementoNegocio negocioelemento = new ElementoNegocio();
@@ -80,6 +81,17 @@ namespace Pokedex
         {
             frmAgregarPokemon agregar = new frmAgregarPokemon();
             agregar.ShowDialog();
+
+            Cargar();
+        }
+
+        private void btnModificar_Click(object sender, EventArgs e)
+        {
+            Pokemon seleccionado;
+            seleccionado = (Pokemon)dgvPokemons.CurrentRow.DataBoundItem;
+
+            frmAgregarPokemon modificar = new frmAgregarPokemon(seleccionado);
+            modificar.ShowDialog();
 
             Cargar();
         }
