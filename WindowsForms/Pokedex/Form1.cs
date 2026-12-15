@@ -30,6 +30,9 @@ namespace Pokedex
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
             Cargar();
+            cboCampo.Items.Add("Numero");
+            cboCampo.Items.Add("Nombre");
+            cboCampo.Items.Add("Descripcion");
         }
 
         private void dgvPokemons_SelectionChanged(object sender, EventArgs e)
@@ -143,6 +146,19 @@ namespace Pokedex
 
         private void btnFiltro_Click(object sender, EventArgs e)
         {
+            PokemonNegocio negocio = new PokemonNegocio();
+
+            try
+            {
+                string campo = cboCampo.SelectedItem.ToString();
+                string criterio = cboCriterio.SelectedItem.ToString();
+                string filtro = txtFiltroAvanzado.Text;
+                dgvPokemons.DataSource = negocio.filtrar(campo, criterio, filtro);
+            }
+            catch (Exception ex)
+            { 
+                MessageBox.Show(ex.ToString());
+            }
         }
 
         private void txtFiltro_TextChanged(object sender, EventArgs e)
@@ -168,6 +184,31 @@ namespace Pokedex
         private void txtFiltro_KeyPress(object sender, KeyPressEventArgs e)
         {
 
+        }
+
+        private void dgvElementos_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void cboCampo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string opcion = cboCampo.SelectedItem.ToString();
+
+            if (opcion == "Numero")
+            {
+                cboCriterio.Items.Clear();
+                cboCriterio.Items.Add("Mayor a");
+                cboCriterio.Items.Add("Menor a");
+                cboCriterio.Items.Add("Igual a");
+            }
+            else 
+            {
+                cboCriterio.Items.Clear();
+                cboCriterio.Items.Add("Comienza con");
+                cboCriterio.Items.Add("Termina con");
+                cboCriterio.Items.Add("Contenga");
+            }
         }
     }
 }

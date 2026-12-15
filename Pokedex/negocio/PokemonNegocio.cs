@@ -142,5 +142,100 @@ namespace Pokedex
                 throw ex;
             }
         }
+
+        public List<Pokemon> filtrar(string campo, string criterio, string filtro)
+        {
+            List<Pokemon> lista = new List<Pokemon>();
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                string consulta = "select Numero, Nombre, P.Descripcion,UrlImagen, E.Descripcion Tipo, D.Descripcion Debilidad, D.Id IdDebilidad, E.Id IdTipo, P.Id from POKEMONS P, ELEMENTOS E, ELEMENTOS D where E.id = P.IdTipo and P.IdDebilidad = D.Id and P.Activo = 1 and ";
+
+                switch (campo)
+                {
+                    case "Numero":
+                        switch (criterio)
+                        {
+                            case "Mayor a":
+                                consulta += "Numero > " + filtro;
+                                break;
+                            case "Menor a":
+                                consulta += "Numero < " + filtro;
+                                break;
+                            case "Igual a":
+                                consulta += "Numero = " + filtro;
+                                break;
+                            default:
+                                break;
+                        }
+                        break;
+                    case "Nombre":
+                        switch (criterio)
+                        {
+                            case "Comienza con":
+                                consulta += "Nombre like '" + filtro + "%'";
+                                break;
+                            case "Termina con":
+                                consulta += "Nombre like '%" + filtro + "'";
+                                break;
+                            case "Contenga":
+                                consulta += "Nombre like '%" + filtro + "%'";
+                                break;
+                            default:
+                                break;
+                        }
+                        break;
+                    case "Descripcion":
+                        switch (criterio)
+                        {
+                            case "Comienza con":
+                                consulta += "P.Descripcion like '" + filtro + "%'";
+                                break;
+                            case "Termina con":
+                                consulta += "P.Descripcion like '%" + filtro + "'";
+                                break;
+                            case "Contiene":
+                                consulta += "P.Descripcion like '%" + filtro + "%'";
+                                break;
+                            default:
+                                break;
+                        }
+
+                        break;
+                    default:
+                        break;
+                }
+                datos.setearConsulta(consulta);
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Pokemon aux = new Pokemon();
+                    aux.Id = (int)datos.Lector["Id"];
+                    aux.Numero = datos.Lector.GetInt32(0);
+                    aux.Nombre = datos.Lector["Nombre"].ToString();
+                    aux.Descripcion = datos.Lector["Descripcion"].ToString();
+
+                    if (!(datos.Lector["UrlImagen"] is DBNull))
+                        aux.UrlImagen = (string)datos.Lector["UrlImagen"];
+
+                    aux.Tipo = new Elemento();
+                    aux.Tipo.Descripcion = datos.Lector["Tipo"].ToString();
+                    aux.Tipo.Id = (int)datos.Lector["IdTipo"];
+                    aux.Debilidad = new Elemento();
+                    aux.Debilidad.Descripcion = datos.Lector["Debilidad"].ToString();
+                    aux.Debilidad.Id = (int)datos.Lector["IdDebilidad"];
+
+                    lista.Add(aux);
+                }
+                return lista;
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+        }
     }
 }
