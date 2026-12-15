@@ -29,22 +29,7 @@ namespace Pokedex
 
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
-            PokemonNegocio negocio = new PokemonNegocio();
-
-            listaPokemon = negocio.listar();
-
-            dgvPokemons.DataSource = listaPokemon;
-            dgvPokemons.Columns["UrlImagen"].Visible = false;
-            imgPokemon.Load(listaPokemon[0].UrlImagen);
-
-            ElementoNegocio negocioelemento = new ElementoNegocio();
-
-            listaElementos = negocioelemento.listar();
-
-            dgvElementos.DataSource = listaElementos;
-
-
-
+            Cargar();
         }
 
         private void dgvPokemons_SelectionChanged(object sender, EventArgs e)
@@ -66,11 +51,37 @@ namespace Pokedex
             }
         }
 
+        private void Cargar() 
+        {
+            PokemonNegocio negocio = new PokemonNegocio();
+
+            listaPokemon = negocio.listar();
+
+            try
+            {
+                dgvPokemons.DataSource = listaPokemon;
+                dgvPokemons.Columns["UrlImagen"].Visible = false;
+                imgPokemon.Load(listaPokemon[0].UrlImagen);
+
+                ElementoNegocio negocioelemento = new ElementoNegocio();
+
+                listaElementos = negocioelemento.listar();
+
+                dgvElementos.DataSource = listaElementos;
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             frmAgregarPokemon agregar = new frmAgregarPokemon();
-
             agregar.ShowDialog();
+
+            Cargar();
         }
     }
 }

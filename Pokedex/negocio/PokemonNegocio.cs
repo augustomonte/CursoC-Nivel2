@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data.SqlClient;
 using Dominio;
 using negocio;
+using System.ComponentModel;
 
 namespace Pokedex
 {
@@ -36,7 +37,10 @@ namespace Pokedex
                     aux.Numero = lector.GetInt32(0);
                     aux.Nombre = lector["Nombre"].ToString();
                     aux.Descripcion = lector["Descripcion"].ToString();
-                    aux.UrlImagen = lector["UrlImagen"].ToString();
+
+                    if (! (lector["UrlImagen"] is DBNull))
+                        aux.UrlImagen = (string)lector["UrlImagen"];
+
                     aux.Tipo = new Elemento();
                     aux.Tipo.Descripcion = lector["Tipo"].ToString();
                     aux.Debilidad = new Elemento();
@@ -48,10 +52,10 @@ namespace Pokedex
                 conexion.Close();
                 return lista;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
 
-                throw;
+                throw ex;
             }
         }
 
@@ -61,7 +65,10 @@ namespace Pokedex
 
             try
             {
-                datos.setearConsulta("insert into POKEMONS (Numero, Nombre, Descripcion, Activo) values (" + nuevo.Numero + ", '" + nuevo.Nombre + "', '" + nuevo.Descripcion + "', 1)");
+                datos.setearConsulta("insert into POKEMONS (Numero, Nombre, Descripcion, Activo, IdTipo, IdDebilidad, UrlImagen) values (" + nuevo.Numero + ", '" + nuevo.Nombre + "', '" + nuevo.Descripcion + "', 1, @idTipo, @idDebilidad, @urlImagen)");
+                datos.setearParametro("@idTipo", nuevo.Tipo.Id);
+                datos.setearParametro("@idDebilidad", nuevo.Debilidad.Id);
+                datos.setearParametro("@urlImagen", nuevo.UrlImagen);
                 datos.ejecutaraccion();
 
             }

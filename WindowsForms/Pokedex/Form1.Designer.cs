@@ -40,11 +40,13 @@
             // dgvPokemons
             // 
             this.dgvPokemons.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPokemons.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvPokemons.Location = new System.Drawing.Point(28, 60);
             this.dgvPokemons.Name = "dgvPokemons";
             this.dgvPokemons.RowHeadersVisible = false;
             this.dgvPokemons.RowHeadersWidth = 62;
             this.dgvPokemons.RowTemplate.Height = 28;
+            this.dgvPokemons.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvPokemons.Size = new System.Drawing.Size(594, 267);
             this.dgvPokemons.TabIndex = 0;
             this.dgvPokemons.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPokemons_CellContentClick);
@@ -62,11 +64,14 @@
             // dgvElementos
             // 
             this.dgvElementos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvElementos.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvElementos.Location = new System.Drawing.Point(637, 60);
+            this.dgvElementos.MultiSelect = false;
             this.dgvElementos.Name = "dgvElementos";
             this.dgvElementos.RowHeadersVisible = false;
             this.dgvElementos.RowHeadersWidth = 62;
             this.dgvElementos.RowTemplate.Height = 28;
+            this.dgvElementos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvElementos.Size = new System.Drawing.Size(249, 267);
             this.dgvElementos.TabIndex = 2;
             // 
