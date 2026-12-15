@@ -60,8 +60,7 @@ namespace Pokedex
             try
             {
                 dgvPokemons.DataSource = listaPokemon;
-                dgvPokemons.Columns["UrlImagen"].Visible = false;
-                dgvPokemons.Columns["Id"].Visible = false;
+                ocultarColumans();
                 imgPokemon.Load(listaPokemon[0].UrlImagen);
 
                 ElementoNegocio negocioelemento = new ElementoNegocio();
@@ -75,6 +74,12 @@ namespace Pokedex
 
                 MessageBox.Show(ex.ToString());
             }
+        }
+
+        private void ocultarColumans() 
+        {
+            dgvPokemons.Columns["UrlImagen"].Visible = false;
+            dgvPokemons.Columns["Id"].Visible = false;
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
@@ -134,6 +139,35 @@ namespace Pokedex
 
                 MessageBox.Show(ex.ToString());
             }
+        }
+
+        private void btnFiltro_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void txtFiltro_TextChanged(object sender, EventArgs e)
+        {
+            List<Pokemon> listaFiltrada;
+            string filtro = txtFiltro.Text;
+
+            if (filtro.Length >= 3 && filtro != "")
+            {
+                listaFiltrada = listaPokemon.FindAll(x => x.Nombre.ToUpper().Contains(filtro.ToUpper()) || x.Tipo.Descripcion.ToUpper().Contains(filtro.ToUpper()));
+
+            }
+            else
+            {
+                listaFiltrada = listaPokemon;
+            }
+
+            dgvElementos.DataSource = null;
+            dgvPokemons.DataSource = listaFiltrada;
+            ocultarColumans();
+        }
+
+        private void txtFiltro_KeyPress(object sender, KeyPressEventArgs e)
+        {
+
         }
     }
 }
