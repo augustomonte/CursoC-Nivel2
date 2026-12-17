@@ -9,6 +9,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using negocio;
+using System.IO;
+using System.Configuration;
 
 namespace Pokedex
 {
@@ -16,6 +18,7 @@ namespace Pokedex
     {
 
         private Pokemon pokemon = null;
+        private OpenFileDialog archivo = null;
 
         public frmAgregarPokemon()
         {
@@ -65,7 +68,10 @@ namespace Pokedex
                     negocio.agregar(pokemon);
                     MessageBox.Show("Agregado exitosamente");
                 }
-   
+
+                if(archivo != null && !(txtUrlImagen.Text.ToUpper().Contains("HTTP")))
+                    File.Copy(archivo.FileName, ConfigurationManager.AppSettings["carpetaImagenes"] + archivo.SafeFileName);
+
                 Close();
                 
             }
@@ -137,6 +143,21 @@ namespace Pokedex
                 pbxPokemon.Load("https://img.magnific.com/vector-premium/icono-marcador-posicion-imagen_990473-9495.jpg?semt=ais_hybrid&w=740&q=80");
 
             }
+        }
+
+        private void btnImagenLocal_Click(object sender, EventArgs e)
+        {
+            archivo = new OpenFileDialog();
+            archivo.Filter = "jpg|*.jpg;|png|*.png";
+            if (archivo.ShowDialog() == DialogResult.OK) 
+            {
+                txtUrlImagen.Text = archivo.FileName;
+                CargarImagen(archivo.FileName);
+
+                // guardo imagen
+                // File.Copy(archivo.FileName, ConfigurationManager.AppSettings["carpetaImagenes"] + archivo.SafeFileName);
+            }
+            
         }
     }
 }
